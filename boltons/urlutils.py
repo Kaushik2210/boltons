@@ -237,7 +237,7 @@ def quote_path_part(text, full_quote=True):
     if full_quote:
         bytestr = normalize('NFC', to_unicode(text)).encode('utf8')
         return ''.join([_PATH_PART_QUOTE_MAP[b] for b in bytestr])
-    return ''.join([_PATH_PART_QUOTE_MAP[t] if t in _PATH_DELIMS else t
+    return ''.join([_PATH_PART_QUOTE_MAP[t] if t in _PATH_DELIMS or t == '%' else t
                      for t in text])
 
 
@@ -248,7 +248,7 @@ def quote_query_part(text, full_quote=True):
     if full_quote:
         bytestr = normalize('NFC', to_unicode(text)).encode('utf8')
         return ''.join([_QUERY_PART_QUOTE_MAP[b] for b in bytestr])
-    return ''.join([_QUERY_PART_QUOTE_MAP[t] if t in _QUERY_DELIMS else t
+    return ''.join([_QUERY_PART_QUOTE_MAP[t] if t in _QUERY_DELIMS or t == '%' else t
                      for t in text])
 
 
@@ -259,7 +259,7 @@ def quote_fragment_part(text, full_quote=True):
     if full_quote:
         bytestr = normalize('NFC', to_unicode(text)).encode('utf8')
         return ''.join([_FRAGMENT_QUOTE_MAP[b] for b in bytestr])
-    return ''.join([_FRAGMENT_QUOTE_MAP[t] if t in _FRAGMENT_DELIMS else t
+    return ''.join([_FRAGMENT_QUOTE_MAP[t] if t in _FRAGMENT_DELIMS or t == '%' else t
                      for t in text])
 
 
@@ -272,7 +272,7 @@ def quote_userinfo_part(text, full_quote=True):
     if full_quote:
         bytestr = normalize('NFC', to_unicode(text)).encode('utf8')
         return ''.join([_USERINFO_PART_QUOTE_MAP[b] for b in bytestr])
-    return ''.join([_USERINFO_PART_QUOTE_MAP[t] if t in _USERINFO_DELIMS
+    return ''.join([_USERINFO_PART_QUOTE_MAP[t] if t in _USERINFO_DELIMS or t == '%'
                      else t for t in text])
 
 

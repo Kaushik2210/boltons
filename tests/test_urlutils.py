@@ -556,3 +556,14 @@ def test_unicodey():
 
 def test_str_repr():
     assert str(URL("http://googlewebsite.com/e-shops.aspx")) == "http://googlewebsite.com/e-shops.aspx"
+
+
+@pytest.mark.parametrize('url', [
+    'http://host/100%2541',
+    'http://host/?k%2541=v%2541',
+    'http://host/#%2541',
+    'http://user%2541:pw%2541@host/',
+])
+def test_minimal_quoting_keeps_literal_percent(url):
+    # A literal '%' must stay escaped, or reparsing decodes it again
+    assert URL(url).to_text() == url
